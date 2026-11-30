@@ -1,6 +1,6 @@
 # React Component Rules
 
-Follow these rules strictly whenever creating or modifying React components under `src/components/**`.
+Follow these rules strictly whenever creating or modifying React components under `components/**`.
 
 Also follow [naming-conventions.md](./naming-conventions.md) for general naming and [styling-tailwind.md](./styling-tailwind.md) for Tailwind `className` ordering.
 
@@ -47,7 +47,7 @@ export default Button;
 - A file containing a single component **MUST** export that component as the **default export**.
 
 ```tsx
-// src/components/UserBadge.tsx
+// components/UserBadge.tsx
 export interface UserBadgeProps {
   id?: string;
   name: string;
@@ -65,7 +65,7 @@ export default UserBadge;
 - Do not mix a default export with additional component exports in a multi-component file.
 
 ```tsx
-// src/components/CardParts.tsx
+// components/CardParts.tsx
 export interface CardHeaderProps {
   id?: string;
   title: string;
@@ -90,11 +90,11 @@ export function CardBody({ id, children }: CardBodyProps) {
 ## 4. Barrel Exports (`index.ts`) & Imports
 
 - Every new component **MUST** be exported from an `index.ts` barrel file so consumers can import components cleanly from `@components`.
-- If components are organized into subdirectories (e.g., `src/components/icons/`), export them from the subdirectory's `index.ts` and re-export from `src/components/index.ts`.
+- If components are organized into subdirectories (e.g., `components/icons/`), export them from the subdirectory's `index.ts` and re-export from `components/index.ts`.
 - Re-export default-exported components as named exports, and re-export named components directly:
 
 ```ts
-// src/components/index.ts
+// components/index.ts
 export { default as Button } from "./Button";
 export { default as UserBadge } from "./UserBadge";
 export { CardHeader, CardBody } from "./CardParts";
@@ -112,7 +112,7 @@ import Button from "../../components/Button";
 import IconClose from "../../components/icons/IconClose";
 ```
 
-*(Exception: Components inside `src/components/` importing a sibling helper or component may use relative imports if needed to avoid circular dependencies.)*
+*(Exception: Components inside `components/` importing a sibling helper or component may use relative imports if needed to avoid circular dependencies.)*
 
 ---
 

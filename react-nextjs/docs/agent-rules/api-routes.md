@@ -1,6 +1,6 @@
 # API Routes Rules
 
-Follow these rules strictly whenever creating or modifying API route handlers under `src/app/api/**` (or `src/pages/api/**` if the project uses Pages Router).
+Follow these rules strictly whenever creating or modifying API route handlers under `app/api/**` (or `pages/api/**` if the project uses Pages Router).
 
 Also follow [naming-conventions.md](./naming-conventions.md) and [environment.md](./environment.md).
 
@@ -8,7 +8,7 @@ Also follow [naming-conventions.md](./naming-conventions.md) and [environment.md
 
 ## 1. Folder Location
 
-- All API routes **MUST** be created inside the `api` folder (`src/app/api/<endpoint>/route.ts` in Next.js App Router, or `src/pages/api/<endpoint>.ts` in Pages Router).
+- All API routes **MUST** be created inside the `api` folder (`app/api/<endpoint>/route.ts` in Next.js App Router, or `pages/api/<endpoint>.ts` in Pages Router).
 - Do not place API endpoint handlers outside the `api` folder.
 
 ---
@@ -19,7 +19,7 @@ Use API routes for server-side endpoints where network or backend orchestration 
 
 - **Requesting other endpoints**: Proxying third-party APIs, calling downstream backend services using private secrets or keys from `.env.local`, and handling incoming webhooks.
 - **Endpoint logic**: Handling HTTP methods (`GET`, `POST`, `PUT`, `PATCH`, `DELETE`), parsing and validating requests, checking auth or sessions, performing database operations, and returning structured HTTP responses and status codes.
-- **Querying local data (`src/data/**`)**: Reading, filtering, or serving local data files or modules stored in the `data` folder when exposing that data through an API endpoint makes sense.
+- **Querying local data (`data/**`)**: Reading, filtering, or serving local data files or modules stored in the `data` folder when exposing that data through an API endpoint makes sense.
 
 ---
 
@@ -28,7 +28,7 @@ Use API routes for server-side endpoints where network or backend orchestration 
 ### Requesting an External Endpoint
 
 ```ts
-// src/app/api/users/route.ts
+// app/api/users/route.ts
 import { NextRequest, NextResponse } from "next/server";
 
 const EXTERNAL_USERS_API_URL = process.env.EXTERNAL_USERS_API_URL ?? "";
@@ -60,10 +60,10 @@ export async function POST(request: NextRequest) {
 }
 ```
 
-### Querying Local Data (`src/data/**`)
+### Querying Local Data (`data/**`)
 
 ```ts
-// src/app/api/products/route.ts
+// app/api/products/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import products from "@/data/products";
 
@@ -84,7 +84,7 @@ export async function GET(request: NextRequest) {
 
 Before finishing any API route task, verify:
 
-- [ ] The route handler lives inside the `api` folder (`src/app/api/**` or `src/pages/api/**`).
-- [ ] The route handles genuine endpoint responsibilities (requesting external endpoints, server-side endpoint logic, or querying local data under `src/data/**`).
+- [ ] The route handler lives inside the `api` folder (`app/api/**` or `pages/api/**`).
+- [ ] The route handles genuine endpoint responsibilities (requesting external endpoints, server-side endpoint logic, or querying local data under `data/**`).
 - [ ] HTTP methods, status codes, and error responses are handled cleanly.
 - [ ] Any new environment variables used by the route are added to both `.env.local` and `.env.example` per `environment.md`.

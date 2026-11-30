@@ -1,6 +1,6 @@
 # Naming Conventions
 
-Follow these naming conventions across all TypeScript and TSX files (`src/**`).
+Follow these naming conventions across all TypeScript and TSX files.
 
 ---
 

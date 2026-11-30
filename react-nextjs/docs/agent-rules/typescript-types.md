@@ -1,12 +1,12 @@
 # TypeScript Types Rules
 
-Follow these rules strictly whenever creating, modifying, or using shared types under `src/types/**`.
+Follow these rules strictly whenever creating, modifying, or using shared types under `types/**`.
 
 ---
 
 ## 1. Check Existing Types First
 
-- Before creating any new type, **ALWAYS** inspect `src/types/**` (starting with `src/types/index.ts`) to see if an existing type already fits your need.
+- Before creating any new type, **ALWAYS** inspect `types/**` (starting with `types/index.ts`) to see if an existing type already fits your need.
 - Reuse existing types directly whenever possible.
 - If a slight variation is needed, prefer composing or deriving from an existing type (e.g., intersections `&`, `Pick`, `Omit`, `Partial`) instead of duplicating overlapping definitions.
 
@@ -14,7 +14,7 @@ Follow these rules strictly whenever creating, modifying, or using shared types 
 
 ## 2. Prefer `type` Over `interface`
 
-- **ALWAYS** use `type` by default for definitions in `src/types/**`.
+- **ALWAYS** use `type` by default for definitions in `types/**`.
 - Only use `interface` when there is a specific technical need for it (for example: declaration merging, module augmentation, or a contract explicitly implemented by a class).
 
 ---
@@ -22,6 +22,7 @@ Follow these rules strictly whenever creating, modifying, or using shared types 
 ## 3. Grouping Related Types
 
 - Group closely related types into the same file where it makes logical sense (e.g., by domain or feature such as `user.ts`, `auth.ts`, or `api.ts`).
+- Place types backing static datasets in `data/` inside `types/data/` (re-exported via `types/data/index.ts` and `types/index.ts`).
 - Place a type in its own standalone file only when it does not naturally belong with other types.
 
 ---
@@ -33,14 +34,14 @@ Follow these rules strictly whenever creating, modifying, or using shared types 
 - Declare the `type` first and then export it as default (`export default type ...` is not valid TypeScript syntax).
 
 ```ts
-// src/types/theme.ts
+// types/theme.ts
 type ThemeMode = "light" | "dark" | "system";
 
 export default ThemeMode;
 ```
 
 ```ts
-// src/types/pagination.ts
+// types/pagination.ts
 type Pagination = {
   page: number;
   pageSize: number;
@@ -55,7 +56,7 @@ export default Pagination;
 - Do not mix a default export with named exports in a multi-type file.
 
 ```ts
-// src/types/user.ts
+// types/user.ts
 export type UserRole = "admin" | "editor" | "viewer";
 
 export type User = {
@@ -75,12 +76,12 @@ export type UserProfile = User & {
 
 ## 5. Barrel Exports (`index.ts`) & Imports
 
-- Every type file **MUST** be re-exported from `src/types/index.ts` (and any intermediate subdirectory `index.ts` if subdirectories are used).
+- Every type file **MUST** be re-exported from `types/index.ts` (and any intermediate subdirectory `index.ts` if subdirectories are used).
 - For **single-type files** (default exports), re-export them as named types using `export type { default as ... }` (safe with Next.js `isolatedModules`).
 - For **multi-type files** (named exports), either re-export them individually or use a wildcard `export *` re-export:
 
 ```ts
-// src/types/index.ts
+// types/index.ts
 export type { default as ThemeMode } from "./theme";
 export type { default as Pagination } from "./pagination";
 export * from "./user";
@@ -97,7 +98,7 @@ import { User, UserRole } from "../../types/user";
 import ThemeMode from "../../types/theme";
 ```
 
-*(Note: Use `import type { ... } from "@types"` if the project enables `verbatimModuleSyntax`. Files inside `src/types/` referencing sibling type files may use relative imports to avoid circular dependencies.)*
+*(Note: Use `import type { ... } from "@types"` if the project enables `verbatimModuleSyntax`. Files inside `types/` referencing sibling type files may use relative imports to avoid circular dependencies.)*
 
 ---
 
@@ -105,8 +106,8 @@ import ThemeMode from "../../types/theme";
 
 Before finishing any task involving shared types, verify:
 
-- [ ] Checked `src/types/**` first to ensure no existing type could be reused or composed.
+- [ ] Checked `types/**` first to ensure no existing type could be reused or composed.
 - [ ] Used `type` rather than `interface` (unless a specific need like declaration merging or class implementation applies).
 - [ ] Related types are grouped cleanly into the same file where it makes sense.
 - [ ] Single-type files use a `default` export; multi-type files use individual named exports for every type.
-- [ ] All new types are exported from `src/types/index.ts` (named re-export or `export *`) and accessible via `import { ... } from "@types"`.
+- [ ] All new types are exported from `types/index.ts` (named re-export or `export *`) and accessible via `import { ... } from "@types"`.
